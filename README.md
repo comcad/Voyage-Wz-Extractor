@@ -62,7 +62,7 @@ node wz-extract.mjs ./wz ./assets --resume
 
 ## 📄 License
 
-- **License:** [MIT](LICENSE)
+- **License:** [PolyForm Noncommercial License 1.0.0](LICENSE)
 
 
 ## ⚠️ Disclaimer
