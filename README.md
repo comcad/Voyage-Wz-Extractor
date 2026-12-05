@@ -19,7 +19,7 @@
 
 <br />
 
-An open-source **WZ extractor** for **version 83** game files. It reads a folder of `*.wz` files and writes plain JSON, PNG and MP3/WAV files that your engine or **web client** can load directly. It is one Node.js file with no dependencies, and it makes the assets folder that [**Voyage Client**](https://github.com/comcad/Voyage-Client), [Voyage-Server](https://github.com/comcad/Voyage-Server) and [Voyage-Editor](https://github.com/comcad/Voyage-Editor) read.
+An open-source **WZ extractor** for **version 83** game files. It reads a folder of `*.wz` files and writes plain JSON, PNG and MP3/WAV files that your engine or **web client** can load directly. It is one Node.js file with no dependencies, and it makes the assets folder that [**Voyage Client**](https://github.com/comcad/Voyage-Client), [Voyage-Server](https://github.com/comcad/Voyage-Server), [Voyage-Editor](https://github.com/comcad/Voyage-Editor) and [Voyage-Bots](https://github.com/comcad/Voyage-Bots) read.
 
 ## 🚀 Usage
 
@@ -31,7 +31,7 @@ cd Voyage-Wz-Extractor
 node wz-extract.mjs <path-to-wz-folder> ../voyage-assets
 ```
 
-This writes the assets folder beside the extractor (`voyage-assets`), where Voyage Client, Voyage-Server and Voyage-Editor look for it by default.
+This writes the assets folder beside the extractor (`voyage-assets`), where Voyage Client, Voyage-Server, Voyage-Editor and Voyage-Bots look for it by default.
 
 > 📝 **Note:** Use the `.wz` files provided by [Cosmic](https://github.com/P0nk/Cosmic) for full compatibility.
 
