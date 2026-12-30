@@ -56,6 +56,29 @@ node wz-extract.mjs ./wz ./assets --resume
 
 </details>
 
+### 64-bit clients (v273)
+
+The `v273` branch also reads the files of a 64-bit client, and still reads v83 ones: which it is, is found out by itself. The output has the same shape for both, so Voyage reads either.
+
+Copy the client's `Data` folders as they are, **with their `_Canvas` folder**: nearly every picture is in there, and `UI_000.wz` alone has only where they are.
+
+```
+wz/
+└── UI/
+    ├── UI.wz
+    ├── UI_000.wz
+    └── _Canvas/
+        ├── _Canvas.wz
+        ├── _Canvas_000.wz
+        └── ...
+```
+
+```sh
+node wz-extract.mjs ./wz ./assets-v273 UI
+```
+
+A picture that isn't found leaves its place in the JSON with `_missing`, and the folder to add is named at the end.
+
 ## 💬 Community
 
 [![Discord](https://img.shields.io/badge/Discord-discord.gg%2FSCVxm6tB4g-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SCVxm6tB4g)
