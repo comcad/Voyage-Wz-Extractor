@@ -322,10 +322,14 @@ function versionHash(v) {
 
 const READABLE = /^[\x20-\x7e\u0100-\uffff]+$/;   // (under the wrong key a name has letters no name has)
 
+const HEAD = 1 << 20;
+
 class WzFile {
-  constructor(file) {
+  /** headOnly: just the list of what is in it is read (a client's picture files are gigabytes together). */
+  constructor(file, headOnly = false) {
     this.file = file;
-    this.buf = fs.readFileSync(file);
+    this.size = fs.statSync(file).size;
+    if (headOnly && this.size > HEAD) { const fd = fs.openSync(file); this.buf = Buffer.alloc(HEAD); fs.readSync(fd, this.buf, 0, HEAD, 0); fs.closeSync(fd); } else this.buf = fs.readFileSync(file);
     if (this.buf.toString('ascii', 0, 4) !== 'PKG1') throw new Error('not PKG1');
     this.start = this.buf.readUInt32LE(12);
     this.r = new Reader(this.buf, this.start);
@@ -350,8 +354,8 @@ class WzFile {
         const entries = this.readDir(this.start + 2);
         // (a 64-bit client's UI.wz only names the folders beside it: nothing in it is read)
         if (entries.length && entries.every((e) => e.type === 3 && !e.size && READABLE.test(e.name)) && this.buf.length < 65536) { this.version = v; this.index = true; return true; }
-        if (entries.every((e) => READABLE.test(e.name)) && entries.every((e) => e.offset > 0 && e.offset < this.buf.length) &&
-            entries.filter((e) => e.type === 4).every((e) => this.buf[e.offset] === 0x73) &&
+        if (entries.every((e) => READABLE.test(e.name)) && entries.every((e) => e.offset > 0 && e.offset < this.size) &&
+            entries.filter((e) => e.type === 4).every((e) => e.offset >= this.buf.length || this.buf[e.offset] === 0x73) &&
             entries.filter((e) => e.type === 3).every((e) => { try { this.readDir(e.offset); return true; } catch { return false; } })) {
           this.version = v; return true;
         }
@@ -617,21 +621,32 @@ const partsOf = (dir) => { const n = path.basename(dir); return fs.readdirSync(d
 const isDir = (p) => fs.existsSync(p) && fs.statSync(p).isDirectory();
 /** Finds what an _outlink names (UI/_Canvas/Basic.img/Cursor/0/0) in the _Canvas folders beside the files read. */
 class Pictures {
-  constructor(root) { this.root = root; this.dirs = new Map(); }
+  constructor(root) { this.root = root; this.dirs = new Map(); this.near = []; }
   images(dir) {
     if (!this.dirs.has(dir)) {
       const all = new Map(), full = path.join(this.root, dir);
-      const list = (wz, off, rel) => { for (const e of wz.readDir(off)) if (e.type === 3) list(wz, e.offset, `${rel}${e.name}/`); else all.set(rel + e.name, { wz, imgOff: e.offset }); };
-      if (isDir(full)) for (const f of partsOf(full)) { const wz = new WzFile(f); if (!wz.index) list(wz, wz.start + 2, ''); }
+      const list = (wz, off, rel) => { for (const e of wz.readDir(off)) if (e.type === 3) list(wz, e.offset, `${rel}${e.name}/`); else all.set(rel + e.name, { wz, offset: e.offset, size: e.size }); };
+      if (isDir(full)) for (const f of partsOf(full)) { const wz = new WzFile(f, true); if (!wz.index) list(wz, wz.start + 2, ''); }
       this.dirs.set(dir, all);
     }
     return this.dirs.get(dir);
+  }
+  /** One .img of a picture file, read by itself; the last few stay, as the canvases of a file mostly want the same one. */
+  open(e) {
+    let got = this.near.find((x) => x.e === e);
+    if (!got) {
+      const fd = fs.openSync(e.wz.file), buf = Buffer.alloc(e.size);
+      fs.readSync(fd, buf, 0, e.size, e.offset); fs.closeSync(fd);
+      got = { e, wz: { buf, start: e.wz.start, key: e.wz.key, file: `${e.wz.file}@${e.offset}` }, imgOff: 0 };
+      this.near = [got, ...this.near.slice(0, 2)];
+    }
+    return { wz: got.wz, imgOff: 0 };
   }
   find(link) {
     const parts = link.split('/'), i = parts.findIndex((x) => x.endsWith('.img')), c = parts.lastIndexOf('_Canvas', i);
     if (i < 0) return null;
     const dir = parts.slice(0, c < 0 ? i : c + 1).join('/'), got = this.images(dir).get(parts.slice(c < 0 ? i : c + 1, i + 1).join('/'));
-    return got ? { ...got, at: parts.slice(i + 1).join('/') } : null;
+    return got ? { ...this.open(got), at: parts.slice(i + 1).join('/') } : null;
   }
 }
 
