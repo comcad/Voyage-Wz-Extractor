@@ -2,9 +2,9 @@
 
 <img src="https://github.com/user-attachments/assets/f3327f7f-5a19-403d-b881-d540287cdf14" width="120" height="120" alt="Voyage WZ Extractor logo" />
 
-# Voyage WZ Extractor: Version 83 WZ File Extractor
+# Voyage WZ Extractor: Version 273 WZ File Extractor
 
-**A pure Node.js WZ extractor for version 83 game files.** It turns `.wz` files into JSON, PNG, MP3 and WAV.
+**A pure Node.js WZ extractor for version 273 game files.** It turns `.wz` files into JSON, PNG, MP3 and WAV.
 
 <br />
 
@@ -55,6 +55,29 @@ node wz-extract.mjs ./wz ./assets --resume
 ```
 
 </details>
+
+### 64-bit clients (v273)
+
+The `v273` branch also reads the files of a 64-bit client, and still reads v83 ones: which it is, is found out by itself. The output has the same shape for both, so Voyage reads either.
+
+Copy the client's `Data` folders as they are, **with their `_Canvas` folder**: nearly every picture is in there, and `UI_000.wz` alone has only where they are.
+
+```
+wz/
+└── UI/
+    ├── UI.wz
+    ├── UI_000.wz
+    └── _Canvas/
+        ├── _Canvas.wz
+        ├── _Canvas_000.wz
+        └── ...
+```
+
+```sh
+node wz-extract.mjs ./wz ./assets-v273 UI
+```
+
+A picture that isn't found leaves its place in the JSON with `_missing`, and the folder to add is named at the end.
 
 ## 💬 Community
 
