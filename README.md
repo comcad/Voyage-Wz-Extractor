@@ -2,9 +2,9 @@
 
 <img src="https://github.com/user-attachments/assets/f3327f7f-5a19-403d-b881-d540287cdf14" width="120" height="120" alt="Voyage WZ Extractor logo" />
 
-# Voyage WZ Extractor: Version 83 WZ File Extractor
+# Voyage WZ Extractor: Version 273 WZ File Extractor
 
-**A pure Node.js WZ extractor for version 83 game files.** It turns `.wz` files into JSON, PNG, MP3 and WAV.
+**A pure Node.js WZ extractor for version 273 game files.** It turns `.wz` files into JSON, PNG, MP3 and WAV.
 
 <br />
 
