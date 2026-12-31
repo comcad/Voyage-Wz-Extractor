@@ -56,6 +56,16 @@ node wz-extract.mjs ./wz ./assets --resume
 
 </details>
 
+### 64-bit clients (v273)
+
+The files of a 64-bit client are read by the [`v273` branch](https://github.com/comcad/Voyage-Wz-Extractor/tree/v273), which still reads version 83 ones too:
+
+```sh
+git switch v273
+```
+
+Its README says which folders to copy.
+
 ## 💬 Community
 
 [![Discord](https://img.shields.io/badge/Discord-discord.gg%2FSCVxm6tB4g-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SCVxm6tB4g)
@@ -78,7 +88,7 @@ This software is provided for educational, research and interoperability purpose
 The contributors do not sell this software, charge for access or accept payment for in-game items or advantages. Anyone who does so with this software acts on their own account and at their own risk.
 
 ### License Scope
-The MIT license in this repository applies **only** to the source code written by the contributors. It grants no rights to any third party's trademarks, assets or other intellectual property.
+The PolyForm Noncommercial license in this repository applies **only** to the source code written by the contributors. It grants no rights to any third party's trademarks, assets or other intellectual property.
 
 ### No Warranty
 THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THIS SOFTWARE.
